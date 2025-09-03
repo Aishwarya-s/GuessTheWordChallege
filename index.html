@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CyberSec Visual Challenge</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Main Menu Screen -->
+    <div id="main-menu" class="screen active">
+        <div class="container">
+            <div class="game-header">
+                <h1 class="game-title">CyberSec Visual Challenge</h1>
+                <p class="game-subtitle">Guess the Cybersecurity Term from the Image</p>
+            </div>
+            
+            <div class="high-score-display">
+                <div class="score-card">
+                    <h3>High Scores</h3>
+                    <div id="high-scores">
+                        <div class="score-item">Easy: <span id="high-easy">0</span></div>
+                        <div class="score-item">Medium: <span id="high-medium">0</span></div>
+                        <div class="score-item">Hard: <span id="high-hard">0</span></div>
+                        <div class="score-item">SOC: <span id="high-soc">0</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="difficulty-selection">
+                <h2>Select Difficulty Level</h2>
+                <div class="difficulty-buttons">
+                    <button class="btn btn--primary btn--lg difficulty-btn" data-difficulty="easy">
+                        <span class="difficulty-name">Easy</span>
+                        <span class="difficulty-desc">Basic cybersecurity terms</span>
+                        <span class="difficulty-points">10 pts per answer</span>
+                    </button>
+                    <button class="btn btn--primary btn--lg difficulty-btn" data-difficulty="medium">
+                        <span class="difficulty-name">Medium</span>
+                        <span class="difficulty-desc">Common security concepts</span>
+                        <span class="difficulty-points">20 pts per answer</span>
+                    </button>
+                    <button class="btn btn--primary btn--lg difficulty-btn" data-difficulty="hard">
+                        <span class="difficulty-name">Hard</span>
+                        <span class="difficulty-desc">Advanced security topics</span>
+                        <span class="difficulty-points">30 pts per answer</span>
+                    </button>
+                    <button class="btn btn--primary btn--lg difficulty-btn" data-difficulty="soc_specialist">
+                        <span class="difficulty-name">SOC Specialist</span>
+                        <span class="difficulty-desc">Expert-level SOC terms</span>
+                        <span class="difficulty-points">50 pts per answer</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="menu-actions">
+                <button id="instructions-btn" class="btn btn--outline">Instructions</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Instructions Modal -->
+    <div id="instructions-modal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>How to Play</h2>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <ul class="instructions-list">
+                    <li>Look at the cybersecurity-related image</li>
+                    <li>Type your guess for the cybersecurity term</li>
+                    <li>Use hints if you're stuck (costs 5 points)</li>
+                    <li>You start with 3 lives - lose one for wrong answers</li>
+                    <li>Earn bonus points for not using hints</li>
+                    <li>Try to achieve the highest score possible!</li>
+                </ul>
+                <div class="scoring-info">
+                    <h3>Scoring System</h3>
+                    <div class="score-breakdown">
+                        <div>Easy: 10 points</div>
+                        <div>Medium: 20 points</div>
+                        <div>Hard: 30 points</div>
+                        <div>SOC Specialist: 50 points</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Game Screen -->
+    <div id="game-screen" class="screen hidden">
+        <div class="container">
+            <div class="game-hud">
+                <div class="hud-left">
+                    <div class="lives-display">
+                        <span>Lives: </span>
+                        <div id="lives-hearts"></div>
+                    </div>
+                    <div class="score-display">Score: <span id="current-score">0</span></div>
+                </div>
+                <div class="hud-center">
+                    <div class="progress-display">
+                        Question <span id="current-question">1</span> of <span id="total-questions">8</span>
+                    </div>
+                </div>
+                <div class="hud-right">
+                    <button id="quit-btn" class="btn btn--outline btn--sm">Menu</button>
+                </div>
+            </div>
+
+            <div class="game-content">
+                <div class="image-container">
+                    <img id="game-image" src="" alt="Cybersecurity concept" style="display: none;">
+                    <div id="visual-hint" class="visual-hint"></div>
+                </div>
+
+                <div class="category-hint">
+                    Category: <span id="category-display"></span>
+                </div>
+
+                <div class="word-display">
+                    <div id="word-blanks"></div>
+                </div>
+
+                <div class="input-section">
+                    <div class="form-group">
+                        <input type="text" id="guess-input" class="form-control" placeholder="Type your guess..." autocomplete="off">
+                    </div>
+                    <div class="game-actions">
+                        <button id="submit-btn" class="btn btn--primary">Submit</button>
+                        <button id="hint-btn" class="btn btn--secondary">Hint (-5 pts)</button>
+                        <button id="skip-btn" class="btn btn--outline">Skip (-1 life)</button>
+                    </div>
+                </div>
+
+                <div id="hint-display" class="hint-display hidden"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Result Screen -->
+    <div id="result-screen" class="screen hidden">
+        <div class="container">
+            <div class="result-content">
+                <div id="result-status" class="result-status"></div>
+                <div class="result-word">
+                    <div class="correct-answer">
+                        The answer was: <span id="correct-word"></span>
+                    </div>
+                    <div class="word-definition">
+                        <strong>Definition:</strong> <span id="word-definition"></span>
+                    </div>
+                </div>
+                <div class="result-score">
+                    Points earned: <span id="points-earned">0</span>
+                </div>
+                <div class="result-actions">
+                    <button id="continue-btn" class="btn btn--primary">Continue</button>
+                    <button id="result-menu-btn" class="btn btn--outline">Return to Menu</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Game Over Screen -->
+    <div id="game-over-screen" class="screen hidden">
+        <div class="container">
+            <div class="game-over-content">
+                <h1 class="game-over-title">Game Over</h1>
+                <div class="final-score">
+                    <h2>Final Score: <span id="final-score">0</span></h2>
+                    <div id="high-score-message" class="high-score-message hidden">🎉 New High Score! 🎉</div>
+                </div>
+                
+                <div class="game-stats">
+                    <h3>Statistics</h3>
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <span class="stat-label">Correct Answers:</span>
+                            <span id="correct-count">0</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Wrong Answers:</span>
+                            <span id="wrong-count">0</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Hints Used:</span>
+                            <span id="hints-used">0</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Accuracy:</span>
+                            <span id="accuracy">0%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="game-over-actions">
+                    <button id="play-again-btn" class="btn btn--primary btn--lg">Play Again</button>
+                    <button id="different-difficulty-btn" class="btn btn--secondary">Try Different Difficulty</button>
+                    <button id="final-menu-btn" class="btn btn--outline">Return to Menu</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
